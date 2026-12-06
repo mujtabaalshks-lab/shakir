@@ -69,6 +69,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
     <span class="pc-kick">حقيبة تعليمية رقمية · التربية الإسلامية · الصف الثاني الابتدائي</span>
     <h1>الشاكرُ <span>الصغير</span></h1>
     <p>أربع محطات من مجال العقيدة يجمعها خيط واحد: أعرف نِعَم الله، ثم أشكره عليها قولًا وعملًا.</p>
+    <div class="who pc-who"><div class="wn"><small>إعداد الطالب</small><b>مجتبى عبدالزهراء محمد</b></div><div><small>الرقم الجامعي</small><b class="gd" dir="ltr">202206146</b></div><div><small>الشعبة</small><b class="gd">١٣</b></div></div>
   </div>
   <div class="pc-thumbs">
     <div><i style="background-image:var(--im-l1)"></i><b>١</b><span>رحلةٌ إيمانيّة</span><small>العقيدة</small></div>
@@ -78,8 +79,6 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
   </div>
   <div class="pc-info">
     <dl>
-      <dt>إعداد الطالب</dt><dd>مجتبى عبدالزهراء محمد</dd>
-      <dt>الرقم الجامعي</dt><dd>..............................</dd>
       <dt>المقرر</dt><dd>طرق تدريس التربية الإسلامية (TCIS416)</dd>
       <dt>الكتاب</dt><dd>التربية الإسلامية للصف الثاني الابتدائي، الجزء الأول</dd>
       <dt>الوحدة</dt><dd>مجال العقيدة: الدروس الأربعة الأولى (ص ١٩–٣٢)</dd>
@@ -124,6 +123,13 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 .cta a{text-decoration:none;border-radius:999px;padding:11px 24px;font-weight:700;min-height:48px;display:inline-flex;align-items:center;font-size:16.5px;transition:transform .2s,box-shadow .2s}
 .cta .b1{background:var(--gold);color:#3a2a00;box-shadow:0 8px 24px rgba(242,182,50,.35)}.cta .b1:hover{transform:translateY(-2px)}
 .cta .b2{color:#fff;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.06)}.cta .b2:hover{background:rgba(255,255,255,.16)}
+.who{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 0 20px;background:rgba(3,48,42,.66);border:1px solid rgba(242,182,50,.5);border-inline-start:4px solid var(--gold);border-radius:16px;backdrop-filter:blur(8px);overflow:hidden}
+.who div{display:flex;flex-direction:column;gap:2px;padding:9px 18px}
+.who div+div{border-inline-start:1px solid rgba(255,255,255,.18)}
+.who small{font-size:12.5px;font-weight:700;color:#bfe1d8}
+.who b{font-size:17.5px;line-height:1.35;color:#fff;white-space:nowrap}
+.who .gd{color:var(--gold);letter-spacing:.03em}
+@media(max-width:560px){.who{display:grid;grid-template-columns:repeat(3,auto);width:100%}.who div{padding:8px 14px}.who .wn{grid-column:1 / -1;border-bottom:1px solid rgba(255,255,255,.18)}.who div+div{border-inline-start:0}.who div+div+div{border-inline-start:1px solid rgba(255,255,255,.18)}}
 .hstats{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:28px}
 .hstats div{background:rgba(3,48,42,.55);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px)}
 .hstats b{display:block;font:700 clamp(30px,3.4vw,42px)/1.1 "Reem Kufi",sans-serif;color:var(--gold)}
@@ -154,6 +160,12 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
       <h1>الشاكرُ <span>الصغير</span></h1>
       <div class="orn" aria-hidden="true"><b></b><i></i><b style="background:linear-gradient(to right,var(--gold),transparent)"></b></div>
       <p>رحلة في أربع محطات من مجال العقيدة في كتاب التربية الإسلامية (الجزء الأول)، يجمعها خيط واحد: أعرف نِعَم الله، ثم أشكره عليها قولًا وعملًا.</p>
+      <div class="who" aria-label="بيانات الطالب">
+        <div class="wn"><small>إعداد الطالب</small><b>مجتبى عبدالزهراء محمد</b></div>
+        <div><small>الرقم الجامعي</small><b class="gd" dir="ltr">202206146</b></div>
+        <div><small>الشعبة</small><b class="gd">١٣</b></div>
+        <div><small>المقرر</small><b dir="ltr">TCIS416</b></div>
+      </div>
       <div class="cta"><a class="b1" href="#lesson-1">ابدأ الرحلة</a><a class="b2" href="#contents">قائمة المحتويات</a></div>
     </div>
   </div>
@@ -222,7 +234,8 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
       <h3>بطاقة الحقيبة</h3>
       <dl>
         <dt>إعداد الطالب</dt><dd>مجتبى عبدالزهراء محمد</dd>
-        <dt>الرقم الجامعي</dt><dd class="blank">..................</dd>
+        <dt>الرقم الجامعي</dt><dd>202206146</dd>
+        <dt>الشعبة</dt><dd>١٣</dd>
         <dt>المقرر</dt><dd>طرق تدريس التربية الإسلامية (TCIS416)</dd>
         <dt>الكلية</dt><dd>كلية محمد جابر الأنصاري للمعلمين، جامعة البحرين</dd>
         <dt>الكتاب</dt><dd>التربية الإسلامية للصف الثاني الابتدائي، الجزء الأول (طبعة 2020)</dd>
@@ -1455,6 +1468,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
   .pc-kick{display:inline-block;border:1px solid rgba(242,182,50,.7);color:#ffe7a8;border-radius:999px;padding:2px 12px;font-size:10pt;font-weight:700;background:rgba(255,255,255,.1)}
   .pc-title h1{font:700 58pt/1 "Reem Kufi",sans-serif;margin:7mm 0 4mm;color:#fff}
   .pc-title h1 span{display:block;color:#f2b632}
+  .pc-who{margin:7mm 0 0!important;background:rgba(3,48,42,.82)!important;border-radius:12px!important}.pc-who{flex-wrap:nowrap!important;width:auto!important}.pc-who div{padding:2.4mm 3.6mm!important;flex:none}.pc-who small{font-size:8pt!important}.pc-who b{font-size:12.5pt!important}
   .pc-title p{font-size:12.5pt;line-height:1.7;color:#e8f4f0;margin:0}
   .pc-thumbs{position:absolute;top:146mm;right:14mm;left:14mm;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm}
   .pc-thumbs div{position:relative;background:#03302a;border:1px solid rgba(242,182,50,.45);border-radius:10px;overflow:hidden;padding-bottom:3mm}
@@ -1476,7 +1490,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 
 <footer class="foot">
   <div class="wrap">
-    <span>إعداد: مجتبى عبدالزهراء محمد · مقرر طرق تدريس التربية الإسلامية (TCIS416) · كلية محمد جابر الأنصاري للمعلمين، جامعة البحرين · ٢٠٢٦</span>
+    <span>إعداد: مجتبى عبدالزهراء محمد · الرقم الجامعي 202206146 · الشعبة ١٣ · مقرر طرق تدريس التربية الإسلامية (TCIS416) · كلية محمد جابر الأنصاري للمعلمين، جامعة البحرين · ٢٠٢٦</span>
     <span>محتوى الكتاب المدرسي وموارد البوابة حقوقها محفوظة لوزارة التربية والتعليم بمملكة البحرين، وقد أعيدت صياغتها لأغراض تعليمية.</span>
   </div>
 </footer>
