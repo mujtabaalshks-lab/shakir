@@ -1379,7 +1379,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 @page :first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 @media print{
   :root{color-scheme:light!important}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;filter:none!important}
   html{scroll-behavior:auto}
   body{font-size:11.5pt;line-height:1.75;background:#fff;color:#13302b}
   .top,.hero,.stations,.closing,.play,.gl-tools,.score,#qMsg,#quiz,.toast,.spark,.prog,.idcard,.mk{display:none!important}
@@ -1413,7 +1413,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
   .lesson .band{padding-top:5mm}
   .lhead{min-height:58mm;border-radius:12px;break-after:avoid}
   .lhead .wrap{grid-template-columns:minmax(0,1fr) auto!important;padding:5mm 6mm}
-  .lhead h2{font-size:28pt}.lhead dl{font-size:9.5pt;padding:6px 10px}
+  .lhead h2{font-size:28pt}.lhead dl{font-size:9.5pt;padding:6px 10px;background:rgba(0,0,0,.5)}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.card{padding:10px}.card h3{font-size:12pt}.card p{font-size:10pt}
   .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.mgrid .card{padding:8px}.mgrid ul{font-size:9.5pt;padding-inline-start:14px}.mgrid .card h3{font-size:12pt}.mgrid .ico{width:22px;height:22px}
   .levels{grid-template-columns:repeat(3,minmax(0,1fr))!important}.levels p{font-size:10.5pt}
@@ -1423,8 +1423,11 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
   .res{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.ritem{flex-direction:column;text-align:center;padding:8px;gap:6px}.ritem .qr{width:19mm;height:19mm;padding:2px}.ritem .qr img,.ritem .qr canvas{width:100%!important;height:100%!important}.ritem a{font-size:9.5pt;line-height:1.4}.ritem small{font-size:8.5pt}
   .ways div,.note,.sci,.kf{font-size:10.5pt}
   .src-line{font-size:9.5pt}
-  .flips{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  .flip{min-height:0}.flip .in{height:auto;transform:none!important}
+  .flips{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)!important;grid-auto-flow:row dense;align-items:stretch}
+  .flip{min-height:0;display:flex}.flip .in{height:auto;width:100%;transform:none!important;display:flex;flex-direction:column}
+  .flip .fa{flex:1}
+  .flip.big{grid-column:4;grid-row:1 / span 2}
+  .flip.big .fa{font-size:24pt}.flip.big .fb2{font-size:10.5pt;padding:8px}
   .flip .fa,.flip .fb2{position:static;transform:none!important;backface-visibility:visible;padding:6px}
   .flip .fa{border-radius:10px 10px 0 0;font-size:17pt}.flip .fb2{border-radius:0 0 10px 10px;font-size:10pt}
   .sheet{box-shadow:none}
@@ -1688,7 +1691,7 @@ function makeOrder(box, items, onDone) {
     ['أَلْهَاكُمُ', 'شغلكم وأبعدكم'], ['التَّكَاثُرُ', 'التباهي بكثرة المال والأولاد ومتاع الدنيا'], ['الْمَقَابِرَ', 'القبور؛ أي حتى متّم'],
     ['كَلَّا', 'كلمة زجر وتنبيه'], ['الْجَحِيمَ', 'النار'], ['عَيْنَ الْيَقِينِ', 'مشاهدة حقيقية بالعين'], ['النَّعِيمِ', 'نعم الله التي أعطاها للإنسان']
   ];
-  $('#flips').innerHTML = cards.map(c => '<button type="button" class="flip" aria-label="بطاقة ' + c[0] + '"><span class="in"><span class="fa">' + c[0] + '</span><span class="fb2">' + c[1] + '</span></span></button>').join('');
+  $('#flips').innerHTML = cards.map(c => '<button type="button" class="flip' + (c[0] === 'التَّكَاثُرُ' ? ' big' : '') + '" aria-label="بطاقة ' + c[0] + '"><span class="in"><span class="fa">' + c[0] + '</span><span class="fb2">' + c[1] + '</span></span></button>').join('');
   $$('#flips .flip').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
 
   const ayat = ['أَلْهَاكُمُ التَّكَاثُرُ', 'حَتَّى زُرْتُمُ الْمَقَابِرَ', 'كَلَّا سَوْفَ تَعْلَمُونَ', 'ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ', 'كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ', 'لَتَرَوُنَّ الْجَحِيمَ', 'ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ', 'ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ'];
