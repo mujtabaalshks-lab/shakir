@@ -53,7 +53,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 .pass{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
 .stamp{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:700 14px "Reem Kufi",sans-serif;color:var(--mut);background:var(--bg);transition:transform .4s,background .4s}
 .stamp.on{border:2px solid var(--gold);background:var(--deep);color:var(--gold);transform:rotate(-12deg) scale(1.08);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
-.pbtn{border:0;color:#3a2a00;background:var(--gold);border-radius:999px;padding:6px 16px;min-height:40px;font-size:14px;font-weight:700}
+.pbtn{border:0;color:#3a2a00;background:var(--gold);border-radius:999px;padding:6px 16px;min-height:40px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;text-decoration:none;box-shadow:0 6px 16px rgba(242,182,50,.3)}
 .pbtn:hover{filter:brightness(1.06)}
 .nav{border-top:1px solid var(--line)}
 .nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
@@ -62,11 +62,38 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 .prog{position:absolute;inset-inline:0;bottom:-1px;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd978)}
 @media(max-width:899px){.top{position:static}html{scroll-padding-top:16px}}
 </style>
+
+<section id="pcover" class="ponly" aria-hidden="true">
+  <div class="pc-img"></div><div class="pc-shade"></div>
+  <div class="pc-title">
+    <span class="pc-kick">حقيبة تعليمية رقمية · التربية الإسلامية · الصف الثاني الابتدائي</span>
+    <h1>الشاكرُ <span>الصغير</span></h1>
+    <p>أربع محطات من مجال العقيدة يجمعها خيط واحد: أعرف نِعَم الله، ثم أشكره عليها قولًا وعملًا.</p>
+  </div>
+  <div class="pc-thumbs">
+    <div><i style="background-image:var(--im-l1)"></i><b>١</b><span>رحلةٌ إيمانيّة</span><small>العقيدة</small></div>
+    <div><i style="background-image:var(--im-l2)"></i><b>٢</b><span>سورة التكاثر</span><small>القرآن الكريم</small></div>
+    <div><i style="background-image:var(--im-l3)"></i><b>٣</b><span>المسلم لا يذمّ الطعام</span><small>الحديث والتهذيب</small></div>
+    <div><i style="background-image:var(--im-l4)"></i><b>٤</b><span>قصة الأقرع والأبرص والأعمى</span><small>القصص النبوي</small></div>
+  </div>
+  <div class="pc-info">
+    <dl>
+      <dt>إعداد الطالب</dt><dd>مجتبى عبدالزهراء محمد</dd>
+      <dt>الرقم الجامعي</dt><dd>..............................</dd>
+      <dt>المقرر</dt><dd>طرق تدريس التربية الإسلامية (TCIS416)</dd>
+      <dt>الكتاب</dt><dd>التربية الإسلامية للصف الثاني الابتدائي، الجزء الأول</dd>
+      <dt>الوحدة</dt><dd>مجال العقيدة: الدروس الأربعة الأولى (ص ١٩–٣٢)</dd>
+      <dt>موعد التسليم</dt><dd>١٢ ديسمبر ٢٠٢٦</dd>
+    </dl>
+    <div class="pc-qr"><div class="qr2" data-qrurl="https://mujtabaalshks-lab.github.io/shakir/"></div><b>النسخة الإلكترونية التفاعلية</b><small>mujtabaalshks-lab.github.io/shakir</small></div>
+  </div>
+  <div class="pc-foot">جامعة البحرين · كلية محمد جابر الأنصاري للمعلمين · الفصل الدراسي الأول ٢٠٢٦–٢٠٢٧</div>
+</section>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home"><i aria-hidden="true"></i>الشاكر الصغير</a>
     <div class="pass" aria-live="polite"><span>جواز سفر النِّعَم</span><span class="stamp" data-n="1">١</span><span class="stamp" data-n="2">٢</span><span class="stamp" data-n="3">٣</span><span class="stamp" data-n="4">٤</span></div>
-    <button class="pbtn" id="printBtn" type="button">طباعة الحقيبة</button>
+    <a class="pbtn" id="dlBtn" href="https://mujtabaalshks-lab.github.io/shakir/shakir-kit.pdf" download="حقيبة الشاكر الصغير.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الحقيبة PDF</a>
   </div>
   <nav class="nav" aria-label="أقسام الحقيبة">
     <div class="wrap">
@@ -213,23 +240,23 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
     <h2>قائمة المحتويات</h2>
     <p>رُتّبت الحقيبة وفق مكونات الوحدة في إرشادات المقرر، ويقود كل رابط إلى موضعه في الصفحة.</p>
     <ol class="toc">
-      <li><a href="#intro"><b>١</b><span>المقدمة وبطاقة الحقيبة<small>نبذة عن الوحدة وبياناتها</small></span></a></li>
-      <li><a href="#contents"><b>٢</b><span>قائمة المحتويات<small>هذا الفهرس</small></span></a></li>
-      <li><a href="#rationale"><b>٣</b><span>مسوغات إعداد الحقيبة<small>لماذا اخترت هذه الوحدة</small></span></a></li>
-      <li><a href="#target"><b>٤</b><span>الفئة المستهدفة<small>طلاب الصف الثاني وخصائصهم</small></span></a></li>
-      <li><a href="#benefits"><b>٥</b><span>فوائد الوحدة<small>ما استفدته من إعدادها</small></span></a></li>
-      <li><a href="#challenges"><b>٦</b><span>الصعوبات والتحديات<small>وكيف تعاملت معها</small></span></a></li>
-      <li><a href="#goals"><b>٧</b><span>أهداف الوحدة<small>معرفية ومهارية ووجدانية</small></span></a></li>
-      <li><a href="#links"><b>٨</b><span>الترابط بين الدروس<small>خيط الوحدة والتكامل مع المواد</small></span></a></li>
-      <li><a href="#strategies"><b>٩</b><span>الإستراتيجيات<small>التعلم النشط والقصة والمواقف الحياتية</small></span></a></li>
-      <li><a href="#media"><b>١٠</b><span>الوسائل التعليمية<small>مرئية وسمعية ومحسوسة ورقمية</small></span></a></li>
-      <li><a href="#lesson-1"><b>١١</b><span>المحتوى: الدروس الأربعة<small>محتوى مبسّط وخطط وأنشطة لكل درس</small></span></a></li>
-      <li><a href="#activities"><b>١٢</b><span>الأنشطة ومعايير تقييمها<small>مصفوفة الأنشطة في الوحدة</small></span></a></li>
-      <li><a href="#assessment"><b>١٣</b><span>التقويم<small>تكويني وختامي ومقاييس متدرجة</small></span></a></li>
-      <li><a href="#glossary"><b>١٤</b><span>كشاف المصطلحات<small>تعريفات موجزة قابلة للبحث</small></span></a></li>
-      <li><a href="#sources"><b>١٥</b><span>المصادر والمراجع<small>موثقة بنظام APA</small></span></a></li>
-      <li><a href="#design"><b>١٦</b><span>العرض والإخراج<small>دليل الألوان والرموز وطريقة الاستخدام</small></span></a></li>
-      <li><a href="#design"><b>١٧</b><span>السلامة اللغوية والعلمية<small>منهج المراجعة والتدقيق</small></span></a></li>
+      <li><a href="#intro"><b>١</b><span>المقدمة وبطاقة الحقيبة<small>نبذة عن الوحدة وبياناتها</small></span><em class="pg"></em></a></li>
+      <li><a href="#contents"><b>٢</b><span>قائمة المحتويات<small>هذا الفهرس</small></span><em class="pg"></em></a></li>
+      <li><a href="#rationale"><b>٣</b><span>مسوغات إعداد الحقيبة<small>لماذا اخترت هذه الوحدة</small></span><em class="pg"></em></a></li>
+      <li><a href="#target"><b>٤</b><span>الفئة المستهدفة<small>طلاب الصف الثاني وخصائصهم</small></span><em class="pg"></em></a></li>
+      <li><a href="#benefits"><b>٥</b><span>فوائد الوحدة<small>ما استفدته من إعدادها</small></span><em class="pg"></em></a></li>
+      <li><a href="#challenges"><b>٦</b><span>الصعوبات والتحديات<small>وكيف تعاملت معها</small></span><em class="pg"></em></a></li>
+      <li><a href="#goals"><b>٧</b><span>أهداف الوحدة<small>معرفية ومهارية ووجدانية</small></span><em class="pg"></em></a></li>
+      <li><a href="#links"><b>٨</b><span>الترابط بين الدروس<small>خيط الوحدة والتكامل مع المواد</small></span><em class="pg"></em></a></li>
+      <li><a href="#strategies"><b>٩</b><span>الإستراتيجيات<small>التعلم النشط والقصة والمواقف الحياتية</small></span><em class="pg"></em></a></li>
+      <li><a href="#media"><b>١٠</b><span>الوسائل التعليمية<small>مرئية وسمعية ومحسوسة ورقمية</small></span><em class="pg"></em></a></li>
+      <li><a href="#lesson-1"><b>١١</b><span>المحتوى: الدروس الأربعة<small>محتوى مبسّط وخطط وأنشطة لكل درس</small></span><em class="pg"></em></a></li>
+      <li><a href="#activities"><b>١٢</b><span>الأنشطة ومعايير تقييمها<small>مصفوفة الأنشطة في الوحدة</small></span><em class="pg"></em></a></li>
+      <li><a href="#assessment"><b>١٣</b><span>التقويم<small>تكويني وختامي ومقاييس متدرجة</small></span><em class="pg"></em></a></li>
+      <li><a href="#glossary"><b>١٤</b><span>كشاف المصطلحات<small>تعريفات موجزة قابلة للبحث</small></span><em class="pg"></em></a></li>
+      <li><a href="#sources"><b>١٥</b><span>المصادر والمراجع<small>موثقة بنظام APA</small></span><em class="pg"></em></a></li>
+      <li><a href="#design"><b>١٦</b><span>العرض والإخراج<small>دليل الألوان والرموز وطريقة الاستخدام</small></span><em class="pg"></em></a></li>
+      <li><a href="#design"><b>١٧</b><span>السلامة اللغوية والعلمية<small>منهج المراجعة والتدقيق</small></span><em class="pg"></em></a></li>
     </ol>
   </div>
 </section>
@@ -1126,7 +1153,6 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 .foot a{color:#ffd36b}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--deep);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;z-index:50;transition:transform .35s;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:92vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
-@media print{.top,.nav,.stations,.play,.pbtn,.toast,.gl-tools{display:none!important}.hero svg.scene{height:260px}.band{padding-block:18px}.lesson{break-before:page}body{font-size:13pt}a{color:inherit}}
 </style>
 
 <section class="band alt" id="activities">
@@ -1240,6 +1266,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
       </div>
     </div>
     <div class="quiz" id="quiz" style="--bc:var(--teal)"></div>
+    <div id="pquiz" class="ponly"></div>
   </div>
 </section>
 
@@ -1333,7 +1360,6 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
 .closing b{font:700 clamp(34px,5vw,60px)/1.15 "Reem Kufi",sans-serif;color:var(--gold)}
 .closing p{color:#d6ebe5;margin:0 auto}
 .closing a{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:999px;background:var(--gold);color:#3a2a00;font-weight:700;text-decoration:none;margin-top:6px}
-@media print{.hero{min-height:0}.hbg{animation:none}.spark,.prog,.closing a{display:none!important}.lhead{min-height:240px}}
 </style>
 <section class="band closing" aria-label="ختام الرحلة">
   <div class="wrap">
@@ -1342,6 +1368,108 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
     <a href="#assessment">إلى الاختبار الختامي</a>
   </div>
 </section>
+
+<style>
+.ponly,.pnote{display:none}
+.toc .pg{display:none}
+@page{size:A4;margin:15mm 14mm 17mm 14mm;
+  @bottom-left{content:"صفحة " counter(page, arabic-indic) " من " counter(pages, arabic-indic);font:9pt "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#4a605b}
+  @bottom-right{content:"حقيبة الشاكر الصغير · مجتبى عبدالزهراء محمد · TCIS416";font:9pt "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#4a605b}
+}
+@page :first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+  :root{color-scheme:light!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-behavior:auto}
+  body{font-size:11.5pt;line-height:1.75;background:#fff;color:#13302b}
+  .top,.hero,.stations,.closing,.play,.gl-tools,.score,#qMsg,#quiz,.toast,.spark,.prog,.idcard,.mk{display:none!important}
+  .ponly{display:block}
+  .pnote{display:flex}
+  .wrap{max-width:none;padding-inline:0}
+  .band{padding-block:5mm 2mm}
+  .alt,#contents{background:#fff!important;color:#13302b}
+  h2{font-size:21pt;margin-bottom:7pt;break-after:avoid}
+  h3{font-size:14pt;break-after:avoid}h4{font-size:12pt;break-after:avoid}
+  p{max-width:none;orphans:3;widows:3}
+  a{color:inherit;text-decoration:none}
+  .quran,.hadith{font-size:16pt;line-height:2}
+  table{font-size:10pt}th,td{padding:5px 8px}thead{display:table-header-group}tr{break-inside:avoid}
+  .tbl{overflow:visible;box-shadow:none;border-radius:8px}
+  .card,.chal div,.levels div,.box,.sacred,.ways div,.ritem,.flow>div,.sheet,.big,.kf,.note,.sci,.pnote,.gl div,.refs li,#pquiz li,.flip{break-inside:avoid}
+  .card:hover,.chal div:hover,.levels div:hover,.ritem:hover{transform:none;box-shadow:none}
+  #contents,#goals,#links,#media,.lesson,#activities,#assessment,#glossary,#sources{break-before:page}
+  #contents{break-after:page}
+  #contents h2{color:#0b6e5f}#contents p{color:#13302b}
+  #contents .toc{grid-template-columns:1fr!important;gap:0;margin-top:6mm}
+  #contents .toc li a{background:#fff!important;border:0;border-bottom:1px dotted #b9cfc9;border-radius:0;padding:6px 2px;color:#13302b;align-items:center;transform:none}
+  #contents .toc b{background:#0b6e5f;color:#fff}
+  #contents .toc span{font-size:12pt}#contents .toc small{display:inline;color:#4a605b;font-size:10pt;margin-inline-start:8px}
+  .toc .pg{display:block;margin-inline-start:auto;min-width:3em;text-align:end;font:700 13pt "Reem Kufi",sans-serif;color:#0b6e5f;font-style:normal}
+  .cover{grid-template-columns:1fr!important}
+  .lgrid{grid-template-columns:1fr!important;gap:2mm}
+  .lgrid>div:last-child:not(.sheet){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5mm;align-items:start}
+  .lgrid>div:last-child>.sci{grid-column:1/-1}
+  .sub.lgrid>.box{margin-bottom:4mm}
+  .lesson .band{padding-top:5mm}
+  .lhead{min-height:58mm;border-radius:12px;break-after:avoid}
+  .lhead .wrap{grid-template-columns:minmax(0,1fr) auto!important;padding:5mm 6mm}
+  .lhead h2{font-size:28pt}.lhead dl{font-size:9.5pt;padding:6px 10px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.card{padding:10px}.card h3{font-size:12pt}.card p{font-size:10pt}
+  .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.mgrid .card{padding:8px}.mgrid ul{font-size:9.5pt;padding-inline-start:14px}.mgrid .card h3{font-size:12pt}.mgrid .ico{width:22px;height:22px}
+  .levels{grid-template-columns:repeat(3,minmax(0,1fr))!important}.levels p{font-size:10.5pt}
+  .chal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.chal p{font-size:10.5pt}
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}.flow>div{min-height:0;margin:0;padding:10px}.flow strong{font-size:12.5pt}.flow p{font-size:9.5pt}
+  .gl{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}.gl div{padding:6px 10px}.gl dd{font-size:10.5pt}
+  .res{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.ritem{flex-direction:column;text-align:center;padding:8px;gap:6px}.ritem .qr{width:19mm;height:19mm;padding:2px}.ritem .qr img,.ritem .qr canvas{width:100%!important;height:100%!important}.ritem a{font-size:9.5pt;line-height:1.4}.ritem small{font-size:8.5pt}
+  .ways div,.note,.sci,.kf{font-size:10.5pt}
+  .src-line{font-size:9.5pt}
+  .flips{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .flip{min-height:0}.flip .in{height:auto;transform:none!important}
+  .flip .fa,.flip .fb2{position:static;transform:none!important;backface-visibility:visible;padding:6px}
+  .flip .fa{border-radius:10px 10px 0 0;font-size:17pt}.flip .fb2{border-radius:0 0 10px 10px;font-size:10pt}
+  .sheet{box-shadow:none}
+  .refs a{color:#0b6e5f;text-decoration:underline}
+  .foot{background:#fff!important;color:#4a605b;border-top:2px solid #0b6e5f}.foot .wrap{padding-block:5mm}
+  .card,.box,.sheet,.levels div,.chal div{background-image:none}
+  .play+.pnote{margin-top:6px}
+}
+.pnote{gap:12px;align-items:center;border:1.5px dashed var(--bc,#0b6e5f);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fbfdfc}
+.pnote .qr2{width:24mm;height:24mm;flex:none;background:#fff}
+.pnote .qr2 img,.pnote .qr2 canvas,.pc-qr .qr2 img,.pc-qr .qr2 canvas{width:100%!important;height:100%!important}
+.pnote b{display:block;color:var(--bc,#0b6e5f);font:700 12.5pt "Reem Kufi",sans-serif}
+.pnote span{font-size:10pt;color:#4a605b}
+#pquiz h3{margin-top:4mm}
+#pquiz ol{columns:2;column-gap:8mm;padding-inline-start:20px;margin:0}
+#pquiz li{margin-bottom:8px;font-size:11pt}
+#pquiz .op{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:10.5pt;color:#2b4540}
+#pquiz .key{margin-top:4mm;font-size:10pt}
+#pquiz .key table{font-size:10pt;text-align:center}#pquiz .key th,#pquiz .key td{text-align:center;padding:4px}
+@media print{
+  #pcover{display:block!important;position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;background:#053d36 var(--pat-d);color:#fff}
+  .pc-img{position:absolute;top:0;left:0;right:0;height:176mm;background:var(--im-hero) 50% 62%/cover no-repeat;transform:scaleX(-1)}
+  .pc-shade{position:absolute;top:0;left:0;right:0;height:177mm;background:linear-gradient(to top,#053d36 0%,rgba(5,61,54,.7) 16%,rgba(5,61,54,0) 42%),linear-gradient(to left,rgba(3,48,42,.9) 0%,rgba(3,48,42,.55) 38%,rgba(3,48,42,0) 62%)}
+  .pc-title{position:absolute;top:22mm;right:16mm;width:104mm}
+  .pc-kick{display:inline-block;border:1px solid rgba(242,182,50,.7);color:#ffe7a8;border-radius:999px;padding:2px 12px;font-size:10pt;font-weight:700;background:rgba(255,255,255,.1)}
+  .pc-title h1{font:700 58pt/1 "Reem Kufi",sans-serif;margin:7mm 0 4mm;color:#fff}
+  .pc-title h1 span{display:block;color:#f2b632}
+  .pc-title p{font-size:12.5pt;line-height:1.7;color:#e8f4f0;margin:0}
+  .pc-thumbs{position:absolute;top:146mm;right:14mm;left:14mm;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm}
+  .pc-thumbs div{position:relative;background:#03302a;border:1px solid rgba(242,182,50,.45);border-radius:10px;overflow:hidden;padding-bottom:3mm}
+  .pc-thumbs i{display:block;height:24mm;background-size:cover;background-position:center}
+  .pc-thumbs b{position:absolute;top:2mm;right:2mm;width:8mm;height:8mm;border-radius:50%;background:#f2b632;color:#3a2a00;display:grid;place-items:center;font:700 11pt "Reem Kufi",sans-serif}
+  .pc-thumbs span{display:block;font:700 10pt/1.35 "Reem Kufi",sans-serif;padding:2mm 3mm 0}
+  .pc-thumbs small{display:block;font-size:8.5pt;color:#bfe1d8;padding:0 3mm}
+  .pc-info{position:absolute;top:196mm;right:14mm;left:14mm;display:grid;grid-template-columns:minmax(0,1fr) 46mm;gap:8mm;align-items:center}
+  .pc-info dl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;border:1px solid rgba(242,182,50,.45);border-radius:12px;overflow:hidden;background:rgba(3,48,42,.6)}
+  .pc-info dt,.pc-info dd{margin:0;padding:2.2mm 4mm;border-bottom:1px solid rgba(255,255,255,.12);font-size:10.5pt}
+  .pc-info dt{color:#f2b632;font-weight:700;background:rgba(0,0,0,.18)}
+  .pc-info dt:nth-last-child(2),.pc-info dd:last-child{border-bottom:0}
+  .pc-qr{background:#fff;color:#13302b;border-radius:12px;padding:4mm;text-align:center}
+  .pc-qr .qr2{width:34mm;height:34mm;margin:0 auto 2mm}
+  .pc-qr b{display:block;font:700 10pt "Reem Kufi",sans-serif;color:#0b6e5f}.pc-qr small{font-size:7.5pt;color:#4a605b;direction:ltr;display:block}
+  .pc-foot{position:absolute;bottom:9mm;right:14mm;left:14mm;text-align:center;font-size:10pt;color:#cfe6df;border-top:1px solid rgba(242,182,50,.45);padding-top:3mm}
+}
+</style>
 
 <footer class="foot">
   <div class="wrap">
@@ -1395,13 +1523,19 @@ renderStamps();
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }
 
-/* ---------- print ---------- */
-$('#printBtn').addEventListener('click', () => {
+/* ---------- download link ---------- */
+{
+  const a = $('#dlBtn');
   let framed = true;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
-  if (framed) { toast('للطباعة: افتح ملف الحقيبة من جهازك في المتصفح، ثم اضغط الزر مرة أخرى.'); return; }
-  try { window.print(); } catch (e) { toast('تعذّرت الطباعة من هنا.'); }
-});
+  if (framed || location.protocol === 'file:') a.removeAttribute('download');
+}
+
+/* ---------- print helpers ---------- */
+window.__printPrep = () => { const c = $('#contents'), i = $('#intro'); if (c && i && c.nextElementSibling !== i) i.parentNode.insertBefore(c, i); };
+window.__printUndo = () => { const c = $('#contents'), i = $('#intro'); if (c && i && i.nextElementSibling !== c) i.after(c); };
+window.addEventListener('beforeprint', window.__printPrep);
+window.addEventListener('afterprint', window.__printUndo);
 
 /* ---------- portal resources and QR codes ---------- */
 const P = 'https://www.edunet.bh/e_content/level_1/stage_2/subject_ID_2/Part_1/';
@@ -1419,6 +1553,12 @@ $('#resList').innerHTML = Object.keys(RES).map(k => {
   const r = RES[k];
   return '<div class="ritem"><div class="qr" data-qr="' + k + '">رمز</div><div><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(r.t) + '</a><small>' + esc(r.d) + '</small></div></div>';
 }).join('');
+const SITE = 'https://mujtabaalshks-lab.github.io/shakir/';
+$$('.play').forEach(pl => {
+  const d = document.createElement('div'); d.className = 'pnote';
+  d.innerHTML = '<div class="qr2" data-qrurl="' + SITE + '#' + pl.id + '"></div><div><b>' + esc($('h3', pl).textContent) + '</b><span>نشاط تفاعلي في النسخة الإلكترونية من الحقيبة؛ امسح الرمز لفتحه على الجهاز اللوحي أو السبورة الذكية.</span></div>';
+  pl.after(d);
+});
 function makeQRs() {
   if (!window.QRCode) { $$('[data-qr]').forEach(el => { el.textContent = 'امسح من نسخة الحاسوب'; }); return; }
   $$('[data-qr]').forEach(el => {
@@ -1426,6 +1566,10 @@ function makeQRs() {
     el.textContent = '';
     try { new QRCode(el, { text: r.u, width: 256, height: 256, colorDark: '#14302b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
     catch (e) { el.textContent = 'رمز غير متاح'; }
+  });
+  $$('[data-qrurl]').forEach(el => {
+    el.textContent = '';
+    try { new QRCode(el, { text: el.dataset.qrurl, width: 256, height: 256, colorDark: '#14302b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
   });
 }
 makeQRs();
@@ -1681,6 +1825,10 @@ function makeOrder(box, items, onDone) {
     { q: 'ماذا أُعطي الرجل الأعمى في القصة؟', opts: ['الإبل', 'الغنم', 'البقر'], a: 1, why: 'أُعطي قطيعًا من الغنم.' },
     { q: 'نجح الذي كان أعمى في الاختبار لأنه:', opts: ['حمد الله وصدق وتصدّق', 'كان أغنى من صاحبيه', 'أخفى ماله'], a: 0, why: 'اعترف بفضل الله وأعطى السائل.' }
   ];
+  const LT = ['أ', 'ب', 'ج'];
+  $('#pquiz').innerHTML = '<h3>الاختبار الختامي: النسخة الورقية</h3><p style="font-size:10.5pt;margin-bottom:6px">ضع دائرة حول حرف الإجابة الصحيحة. لكل سؤال درجة واحدة، والدرجة الكلية عشر درجات.</p><ol>' +
+    Q.map(x => '<li>' + esc(x.q) + '<div class="op">' + x.opts.map((o, j) => '<span>(' + LT[j] + ') ' + esc(o) + '</span>').join('') + '</div></li>').join('') +
+    '</ol><div class="key"><b>مفتاح الإجابة للمعلم</b><div class="tbl"><table><thead><tr>' + Q.map((x, k) => '<th>' + AR(k + 1) + '</th>').join('') + '</tr></thead><tbody><tr>' + Q.map(x => '<td>' + LT[x.a] + '</td>').join('') + '</tr></tbody></table></div></div>';
   let score = 0, answered = 0;
   function update() {
     $('#qScore').textContent = AR(score) + ' / ' + AR(Q.length);
