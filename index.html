@@ -93,7 +93,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);o
   <div class="wrap">
     <a class="brand" href="#home"><i aria-hidden="true"></i>الشاكر الصغير</a>
     <div class="pass" aria-live="polite"><span>جواز سفر النِّعَم</span><span class="stamp" data-n="1">١</span><span class="stamp" data-n="2">٢</span><span class="stamp" data-n="3">٣</span><span class="stamp" data-n="4">٤</span></div>
-    <a class="pbtn" id="dlBtn" href="https://mujtabaalshks-lab.github.io/shakir/shakir-kit.pdf" download="حقيبة الشاكر الصغير.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الحقيبة PDF</a>
+    <a class="pbtn" id="dlBtn" href="https://mujtabaalshks-lab.github.io/shakir/shakir-kit.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تحميل الحقيبة PDF</a>
   </div>
   <nav class="nav" aria-label="أقسام الحقيبة">
     <div class="wrap">
@@ -1528,7 +1528,7 @@ renderStamps();
   const a = $('#dlBtn');
   let framed = true;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
-  if (framed || location.protocol === 'file:') a.removeAttribute('download');
+  if (!framed && /github\.io$/.test(location.hostname)) a.setAttribute('download', 'حقيبة الشاكر الصغير.pdf');
 }
 
 /* ---------- print helpers ---------- */
